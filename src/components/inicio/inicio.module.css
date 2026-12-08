@@ -1,0 +1,757 @@
+/*
+ * Inicio v2 (rediseño "enterprise con alma de startup", estilo Belvo).
+ * Fuente de verdad del diseño: el lienzo de artifacts, pantalla "Inicio v2".
+ * Paleta propia del sitio público nuevo: no usa los tokens violeta de /ugc.
+ */
+
+.raiz {
+  --azul-noche: #011e4d;
+  --azul: #0135a6;
+  --azul-claro: #dce4f7;
+  --azul-palido: #e9eef9;
+  --azul-suave: #9db8ff;
+  --rojo: #e10321;
+  --fondo: #f6f8fc;
+  --linea: #e4e8f1;
+  --texto: #374151;
+  --texto-suave: #4b5563;
+  --texto-tenue: #6b7280;
+
+  width: 100%;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  color: var(--azul-noche);
+  background: #ffffff;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.raiz a {
+  color: inherit;
+  text-decoration: none;
+}
+.raiz a:hover {
+  opacity: 0.85;
+}
+.raiz h1,
+.raiz h2,
+.raiz h3,
+.raiz p {
+  margin: 0;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.botonChico {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.botonAzul {
+  background: var(--azul);
+  color: #ffffff !important;
+}
+.botonNoche {
+  background: var(--azul-noche);
+  color: #ffffff !important;
+}
+.botonBorde {
+  border: 1px solid var(--azul-noche);
+}
+
+/* ---------- Banner y encabezado ---------- */
+.banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 24px;
+  background: var(--azul);
+  color: #ffffff !important;
+  font-size: 14px;
+  text-align: center;
+}
+.encabezado {
+  border-bottom: 1px solid var(--linea);
+  background: #ffffff;
+}
+.encabezadoFila {
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.menu {
+  display: flex;
+  gap: 6px 28px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.menu a {
+  padding: 10px 0;
+}
+.acciones {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Títulos ---------- */
+.titulo1 {
+  font-size: clamp(38px, 5.4vw, 58px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.titulo2 {
+  font-size: clamp(30px, 3.6vw, 40px);
+  line-height: 1.05;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.bajada {
+  max-width: 480px;
+  color: var(--texto);
+}
+.ceja {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rojo);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 72px 24px 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+}
+.heroTexto {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.heroCollage {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.foto {
+  position: relative;
+  border-radius: 14px;
+  background: var(--azul-claro);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fotoGrande {
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 13px;
+  height: 420px;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+.burbuja {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 14px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 18px rgba(1, 30, 77, 0.12);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.burbuja strong {
+  display: block;
+  font-weight: 800;
+}
+.tarjetaDato {
+  height: 150px;
+  border-radius: 14px;
+  background: var(--azul-noche);
+  color: #ffffff;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+/* ---------- Marcas ---------- */
+.marcas {
+  padding: 40px 24px 72px;
+  text-align: center;
+}
+.marcasTitulo {
+  margin-bottom: 28px !important;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.marcasFila {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px 40px;
+}
+.marcaLogo {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+}
+
+/* ---------- Bloques de servicio ---------- */
+.bloque {
+  padding: 72px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+.bloqueInvertido {
+  flex-wrap: wrap-reverse;
+}
+.bloqueTexto {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.servicios {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.servicios h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.servicios p {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+.tarjetaFlotante {
+  position: absolute;
+  top: 24px;
+  width: 250px;
+  max-width: calc(100% - 48px);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 28px rgba(1, 30, 77, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.filaEstado {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- Seis pasos ---------- */
+.pasos {
+  background: var(--fondo);
+  padding: 88px 24px;
+}
+.pasosInterior {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.centrado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+.pasosScroll {
+  overflow-x: auto;
+  padding: 6px 0;
+}
+.pasosPista {
+  position: relative;
+  min-width: 900px;
+}
+.lineaBase,
+.lineaRelleno {
+  position: absolute;
+  top: 22px;
+  left: 8.333%;
+  height: 2px;
+}
+.lineaBase {
+  right: 8.333%;
+  background: var(--azul-claro);
+}
+.lineaRelleno {
+  background: var(--azul);
+  transition: width 0.6s ease;
+}
+.pasosLista {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.pasosLista li {
+  display: flex;
+  justify-content: center;
+}
+.paso {
+  width: 100%;
+  max-width: 190px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.pasoCirculo {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  background: #ffffff;
+  color: var(--azul-noche);
+  border: 2px solid var(--azul-noche);
+  transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.pasoTitulo {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 4px;
+  transition: color 0.3s;
+}
+.pasoTexto {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+.pasoChip {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--linea);
+  color: var(--texto);
+  transition: background 0.3s, color 0.3s;
+}
+.pasoHecho .pasoCirculo {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #ffffff;
+}
+.pasoActivo .pasoCirculo {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: #ffffff;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(225, 3, 33, 0.12);
+}
+.pasoActivo .pasoTitulo {
+  color: var(--rojo);
+}
+.pasoActivo .pasoChip {
+  background: var(--azul-noche);
+  color: #ffffff;
+}
+
+/* ---------- Caso real ---------- */
+.caso {
+  background: var(--azul-noche);
+  color: #ffffff;
+  padding: 96px 24px;
+  overflow: hidden;
+}
+.casoInterior {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.casoArriba {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 56px;
+  align-items: stretch;
+}
+.casoTexto {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+.casoTitulo {
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.05;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.repetir {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 100px;
+  border: 1px solid #1e3f7d;
+  background: transparent;
+  color: var(--azul-suave);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.casoTarjeta {
+  flex: 1 1 520px;
+  min-width: 0;
+  background: #0a2a63;
+  border: 1px solid #1e3f7d;
+  border-radius: 22px;
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  align-items: flex-end;
+}
+.casoGrande {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.numeroGigante {
+  font-size: clamp(56px, 6vw, 84px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.rojo {
+  color: var(--rojo);
+}
+.aparece {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.aparecio {
+  opacity: 1;
+  transform: none;
+}
+.chipRojo {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--rojo);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.barras {
+  flex: 0 0 180px;
+  height: 220px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.barra {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--azul-suave);
+}
+.barra strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.barraRelleno {
+  width: 100%;
+  border-radius: 10px 10px 4px 4px;
+}
+.casoNumeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.casoNumero {
+  border: 1px solid #1e3f7d;
+  border-radius: 18px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  color: #d6def0;
+}
+.casoNumero strong {
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+.cero {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform-origin: left bottom;
+  opacity: 0;
+  transform: scale(0.6);
+}
+.ceroVisible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Cuatro puertas ---------- */
+.puertas {
+  padding: 88px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.puertasGrilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.puerta {
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.puerta > span:first-child {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--azul);
+}
+.puerta strong {
+  font-size: 24px;
+  font-weight: 900;
+}
+.puertaTexto {
+  color: var(--texto-suave);
+}
+.puertaLink {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 700;
+}
+
+/* ---------- Llamada final ---------- */
+.llamada {
+  padding: 0 24px 88px;
+}
+.llamadaCaja {
+  border-radius: 22px;
+  background: var(--azul);
+  color: #ffffff;
+  padding: 56px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+.llamadaTexto {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.botonBlanco {
+  background: #ffffff;
+  color: var(--azul-noche) !important;
+  font-weight: 800;
+}
+.botonBordeBlanco {
+  border: 1px solid #ffffff;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  border-top: 1px solid var(--linea);
+  padding: 56px 24px 36px;
+}
+.pieFila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 64px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.pieColumna {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pieColumna strong {
+  font-weight: 800;
+}
+.pieMarca {
+  flex: 1 1 260px;
+  gap: 10px;
+}
+.pieMarca strong {
+  font-size: 20px;
+  font-weight: 900;
+}
+.pieCopy {
+  max-width: 1200px;
+  margin: 36px auto 0 !important;
+  font-size: 13px;
+  color: var(--texto-tenue);
+}
+
+/* Cada cuadro del collage flota: sube y baja despacio, cada uno a su ritmo
+   para que no se muevan todos juntos. */
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.heroCollage .columna > * {
+  animation: flotar 6s ease-in-out infinite;
+  will-change: transform;
+  box-shadow: 0 14px 30px rgba(1, 30, 77, 0.08);
+}
+.heroCollage .columna:nth-child(1) > :nth-child(1) { animation-duration: 6s; animation-delay: 0s; }
+.heroCollage .columna:nth-child(1) > :nth-child(2) { animation-duration: 7s; animation-delay: -2.5s; }
+.heroCollage .columna:nth-child(2) > :nth-child(1) { animation-duration: 6.5s; animation-delay: -1.2s; }
+.heroCollage .columna:nth-child(2) > :nth-child(2) { animation-duration: 7.5s; animation-delay: -4s; }
+.heroCollage .columna:nth-child(3) > :nth-child(1) { animation-duration: 5.5s; animation-delay: -3s; }
+.heroCollage .columna:nth-child(3) > :nth-child(2) { animation-duration: 6.8s; animation-delay: -0.6s; }
+
+/* Las burbujas (WhatsApp, reserva) flotan un poco más que su foto. */
+@keyframes flotarBurbuja {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.heroCollage .burbuja {
+  animation: flotarBurbuja 4.5s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+@media (max-width: 640px) {
+  .heroCollage {
+    gap: 10px;
+  }
+  .llamadaCaja {
+    padding: 40px 24px;
+  }
+  .casoTarjeta {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raiz *,
+  .raiz *::before,
+  .raiz *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
