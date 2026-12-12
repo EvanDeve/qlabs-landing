@@ -1,5 +1,6 @@
 "use server";
 
+import { crearMesDrive } from "./grabaciones";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -65,6 +66,9 @@ export async function crearCronogramaAction(formData: FormData) {
 
   await crearTarjetaDelCronograma(supabase, heroId, mes);
 
+  if (process.env.QOS_DRIVE_REFRESH_TOKEN) {
+    try { await crearMesDrive(heroId, mes); } catch { /* La carga vuelve a preparar el destino si Drive está pendiente. */ }
+  }
   revalidar(heroId, mes);
   redirect(`/admin/cronogramas/${heroId}/${mes}`);
 }

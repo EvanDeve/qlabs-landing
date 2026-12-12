@@ -1,3 +1,4 @@
+import OrganizarGrabacion from "@/components/ugc/admin/OrganizarGrabacion";
 import { requireArea } from "@/lib/auth/areas";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -83,7 +84,7 @@ export default async function ArmarCronogramaPage({
   // entera y `data` vuelve null, sin excepción.
   const pieceIds = items.map((i) => i.piece_id).filter((id): id is string => id !== null);
   const { data: tarjetas } = pieceIds.length
-    ? await supabase.from("content_pieces").select("id, notes, recorded_at").in("id", pieceIds)
+    ? await supabase.from("content_pieces").select("id, notes, recorded_at, drive_url").in("id", pieceIds)
     : { data: [] };
   const tarjetaPorId = new Map((tarjetas ?? []).map((t) => [t.id, t]));
 
@@ -190,6 +191,7 @@ export default async function ArmarCronogramaPage({
         </div>
       </div>
 
+      <OrganizarGrabacion driveConfigured={Boolean(process.env.QOS_DRIVE_CLIENT_ID && process.env.QOS_DRIVE_CLIENT_SECRET && process.env.QOS_DRIVE_REFRESH_TOKEN)} hero={heroId} month={mes} clientName={hero.name} monthName={nombreDeMes(mes)} />
       <CronogramaShareLink
         url={`${origen}/cronograma/${cronograma.share_token}`}
         inputId="crono-share-hero"
@@ -220,13 +222,15 @@ export default async function ArmarCronogramaPage({
           </div>
         ) : (
           items.map((item, i) => (
+            <div key={item.id}>
             <CronogramaVideoRow
-              key={item.id}
               item={item}
               numero={i + 1}
               apuntes={(item.piece_id && tarjetaPorId.get(item.piece_id)?.notes) || null}
               grabadoEl={(item.piece_id && tarjetaPorId.get(item.piece_id)?.recorded_at) || null}
             />
+            {item.piece_id && tarjetaPorId.get(item.piece_id)?.drive_url?.startsWith("https://drive.google.com/") && <a href={tarjetaPorId.get(item.piece_id)?.drive_url ?? undefined} target="_blank" rel="noreferrer">Ver video en Drive</a>}
+            </div>
           ))
         )}
       </div>
